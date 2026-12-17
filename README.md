@@ -10,18 +10,22 @@ This is a hosted service, so there is nothing to install. This repository holds 
 
 ## What it can look up
 
-| Tool | What it returns |
-|---|---|
-| `dhi_search_company` | Listed companies matching a name or ticker |
-| `dhi_get_company_profile` | Listing, sector, market and financial year end |
-| `dhi_list_announcements` | A company's announcements, newest first |
-| `dhi_list_announcement_types` | Bursa Malaysia's announcement types, by name |
-| `dhi_get_announcement` | One announcement and its documents |
-| `dhi_get_announcement_text` | The full text of an announcement document |
-| `dhi_get_patami` | Validated profit after tax and minority interest, by year |
-| `dhi_get_audit_opinion` | Validated audit opinion and going-concern flags, by year |
-| `dhi_get_pn17_status` | Validated PN17 (financially distressed) status, by year |
-| `dhi_get_director_changes` | Validated board appointments, resignations and retirements |
+All 10 tools only read data.
+
+| Tool | What it returns | Cost |
+|---|---|---|
+| `dhi_search_company` | Listed companies matching a name or ticker | Free |
+| `dhi_get_company_profile` | Listing, sector, market and financial year end | Free |
+| `dhi_list_announcements` | A company's announcements, newest first | Free |
+| `dhi_list_announcement_types` | Bursa Malaysia's announcement types, by name | Free |
+| `dhi_get_announcement` | One announcement and its documents | Free |
+| `dhi_get_announcement_text` | The full text of an announcement document | Per page |
+| `dhi_get_patami` | Validated profit after tax and minority interest, by year | Per record |
+| `dhi_get_audit_opinion` | Validated audit opinion and going-concern flags, by year | Per record |
+| `dhi_get_pn17_status` | Validated PN17 (financially distressed) status, by year | Per record |
+| `dhi_get_director_changes` | Validated board appointments, resignations and retirements | Per record |
+
+**Coverage:** announcements start in January 2025. Yearly figures (PATAMI, audit opinion and PN17 status) start from financial year 2025, so each company has one or two years so far.
 
 Share prices and trading data are not included.
 
@@ -78,11 +82,24 @@ curl https://my-mcp.dhi-ai.com/mcp \
 
 - Summarise Maybank's latest announcements and flag anything that mentions audit qualifications or going-concern issues.
 - Has Top Glove had any board changes this year? Who joined and who left?
-- What were the audited PATAMI and the audit opinion for Top Glove in its last two financial years?
+- What were the audited PATAMI and the audit opinion for Top Glove in financial year 2025?
 
 ## Pricing
 
 You pay per record returned, with no subscription fee. Some tools are free, including company search and the list of announcements. See [current prices](https://my-mcp.dhi-ai.com/account/docs#tools).
+
+## Limits and errors
+
+Each account can make a set number of requests a minute, and retrieve a set number of records a day and a month. Free tools do not count towards the record limits, and failed requests are not charged.
+
+| What happened | What you get |
+|---|---|
+| Not signed in, or a revoked key | HTTP 401 |
+| Credit used up | HTTP 402 |
+| Too many requests, or a record limit reached | HTTP 429, saying when to try again |
+| Unknown company or announcement, or a value out of range | A tool error that says what to fix |
+
+See [all error messages](https://my-mcp.dhi-ai.com/account/help#errors).
 
 ## Links
 
