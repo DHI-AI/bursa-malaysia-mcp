@@ -86,7 +86,7 @@ You pay per record returned, with no subscription fee. Some tools are free, incl
 
 ## Links
 
-- [Product page](https://dhi-ai.com/bursa-malaysia-mcp/)
+- [Product page](https://my-mcp.dhi-ai.com/account/home)
 - [Documentation](https://my-mcp.dhi-ai.com/account/docs)
 - [Help and FAQs](https://my-mcp.dhi-ai.com/account/help)
 - [Contact DHI](https://my-mcp.dhi-ai.com/account/contact)
