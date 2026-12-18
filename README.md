@@ -1,6 +1,6 @@
-# Bursa Malaysia MCP server
+# Bursa Malaysia MCP server: company data and announcements
 
-A remote [MCP](https://modelcontextprotocol.io) server that gives AI apps the announcements of companies listed on Bursa Malaysia (KLSE), with validated key figures. Use it from Claude, ChatGPT, Microsoft Copilot Studio, Claude Code, Cursor or your own code.
+A remote [MCP](https://modelcontextprotocol.io) server that gives AI apps company data on companies listed on Bursa Malaysia (KLSE): their announcements to the exchange, company profiles, and validated key figures such as PATAMI, audit opinion, PN17 status and director changes. Use it from Claude, ChatGPT, Microsoft Copilot Studio, Claude Code, Cursor or your own code.
 
 **Server address:** `https://my-mcp.dhi-ai.com/mcp` (Streamable HTTP, OAuth)
 
@@ -27,7 +27,7 @@ All 10 tools only read data.
 
 **Coverage:** announcements start in January 2025. Yearly figures (PATAMI, audit opinion and PN17 status) start from financial year 2025, so each company has one or two years so far.
 
-Share prices and trading data are not included.
+Not included: share prices, trading volumes or real-time market data.
 
 ## Get started
 
