@@ -1,0 +1,13 @@
+{
+  "name": "dhi-bursa-malaysia",
+  "version": "1.0.0",
+  "description": "Bursa Malaysia (KLSE) company data for Grok Build via DHI-AI's hosted MCP server at my-mcp.dhi-ai.com: search listed companies, read their announcements and full text, and get PATAMI, audit opinions, PN17 status and director changes. Sign in with your DHI account on first connect. Run independently by DHI-AI; not operated by Bursa Malaysia.",
+  "author": {
+    "name": "DHI-AI",
+    "url": "https://dhi-ai.com"
+  },
+  "homepage": "https://my-mcp.dhi-ai.com/account/docs",
+  "repository": "https://github.com/DHI-AI/bursa-malaysia-mcp",
+  "license": "MIT",
+  "keywords": ["bursa malaysia", "bursa", "klse", "dhi-ai", "bursa announcements", "bursa malaysia announcements", "patami", "pn17"]
+}
