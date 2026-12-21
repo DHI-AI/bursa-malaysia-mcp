@@ -4,7 +4,7 @@ A remote [MCP](https://modelcontextprotocol.io) server that gives AI apps compan
 
 **Server address:** `https://my-mcp.dhi-ai.com/mcp` (Streamable HTTP, OAuth)
 
-This is a hosted service, so there is nothing to install. This repository holds the setup guide only; the server's source code is not published here.
+This is a hosted service, so there is nothing to install. This repository holds the setup guide and a plugin for Grok Build (see below); the server's source code is not published here.
 
 > DHI-AI Pty Ltd builds and runs this server independently. It is not operated by Bursa Malaysia.
 
@@ -67,6 +67,10 @@ Add this to `~/.cursor/mcp.json`:
 }
 ```
 
+### Grok Build
+
+This repository is also a Grok Build plugin, `dhi-bursa-malaysia`. It adds the server and a skill that tells Grok when and how to use the tools. When Grok first connects, sign in with your DHI account.
+
 ### Your own code
 
 Create an API key on your [account page](https://my-mcp.dhi-ai.com/account) and send it as a bearer token:
@@ -101,6 +105,16 @@ Each account can make a set number of requests a minute, and retrieve a set numb
 
 See [all error messages](https://my-mcp.dhi-ai.com/account/help#errors).
 
+## The plugin in this repository
+
+| File | What it does |
+|---|---|
+| `.mcp.json` | Points the AI app at the server address above |
+| `.grok-plugin/plugin.json` | The plugin's name, version and description |
+| `skills/bursa-malaysia/SKILL.md` | Tells the AI when and how to use the 10 tools |
+
+The plugin runs nothing on your computer: no scripts, hooks or downloads. Its only network endpoint is `https://my-mcp.dhi-ai.com/mcp`. It needs no API key: you sign in with your DHI account (OAuth) when the app first connects, and the app keeps the sign-in. Calls are charged to your DHI account as described under Pricing.
+
 ## Links
 
 - [Product page](https://my-mcp.dhi-ai.com/account/home)
@@ -110,3 +124,7 @@ See [all error messages](https://my-mcp.dhi-ai.com/account/help#errors).
 - [Terms of use](https://my-mcp.dhi-ai.com/account/terms) and [privacy policy](https://my-mcp.dhi-ai.com/account/privacy)
 
 The information is not financial, legal or investment advice.
+
+## License
+
+The files in this repository are licensed under the [MIT License](LICENSE). Use of the hosted service is governed by DHI's [terms of use](https://my-mcp.dhi-ai.com/account/terms).
