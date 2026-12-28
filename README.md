@@ -67,9 +67,9 @@ Add this to `~/.cursor/mcp.json`:
 }
 ```
 
-### Grok Build
+### Grok Build, Grok Bot and the Cursor plugin
 
-This repository is also a Grok Build plugin, `dhi-bursa-malaysia`. It adds the server and a skill that tells Grok when and how to use the tools. When Grok first connects, sign in with your DHI account.
+This repository is also a plugin, `dhi-bursa-malaysia`, for Grok Build and the Cursor and Grok Bot marketplaces. It adds the server and a skill that tells the AI when and how to use the tools. When the app first connects, sign in with your DHI account.
 
 ### Your own code
 
@@ -110,7 +110,9 @@ See [all error messages](https://my-mcp.dhi-ai.com/account/help#errors).
 | File | What it does |
 |---|---|
 | `.mcp.json` | Points the AI app at the server address above |
-| `.grok-plugin/plugin.json` | The plugin's name, version and description |
+| `.cursor-plugin/plugin.json` | The plugin's manifest for Cursor and Grok Build: name, version, description, logo |
+| `.grok-plugin/plugin.json` | The same details, for the Grok Build plugin catalog |
+| `assets/logo.svg` | The plugin's logo |
 | `skills/bursa-malaysia/SKILL.md` | Tells the AI when and how to use the 10 tools |
 
 The plugin runs nothing on your computer: no scripts, hooks or downloads. Its only network endpoint is `https://my-mcp.dhi-ai.com/mcp`. It needs no API key: you sign in with your DHI account (OAuth) when the app first connects, and the app keeps the sign-in. Calls are charged to your DHI account as described under Pricing.
@@ -119,7 +121,7 @@ The plugin runs nothing on your computer: no scripts, hooks or downloads. Its on
 
 - [Product page](https://my-mcp.dhi-ai.com/account/home)
 - [Documentation](https://my-mcp.dhi-ai.com/account/docs)
-- [Help and FAQs](https://my-mcp.dhi-ai.com/account/help)
+- [Support and FAQs](https://my-mcp.dhi-ai.com/account/help)
 - [Contact DHI](https://my-mcp.dhi-ai.com/account/contact)
 - [Terms of use](https://my-mcp.dhi-ai.com/account/terms) and [privacy policy](https://my-mcp.dhi-ai.com/account/privacy)
 
